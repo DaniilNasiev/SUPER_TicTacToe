@@ -3,7 +3,7 @@ from tkinter import messagebox
 
 # Настройка окна
 root = tk.Tk()
-root.title("СУПЕР Крестики-Нолики")
+root.title("SUPER TicTacToe")
 icon_image = tk.PhotoImage(file="XOicon.png")
 root.iconphoto(False, icon_image)
 
@@ -11,18 +11,17 @@ current_player = "X"  # Первым ходит "X"
 buttons = []  # Сюда будем сохранять все кнопки
 root.configure(bg="black")
 framesWin = [''] * 9
-framesFall = [0] * 9
+framesFUll = [0] * 9
 permission = -1
 ACTIVE_COLOR = "red"
 LOCKED_COLOR = "lightgreen"
 DEFAULT_COLOR = "white"
 
-
 def reset_game():
-    global current_player, permission, framesWin, buttons, framesFall
+    global current_player, permission, framesWin, buttons, framesFUll
     current_player = "X"
     framesWin = [''] * 9
-    framesFall = [0] * 9
+    framesFUll = [0] * 9
     permission = -1
     # Очищаем все кнопки, возвращая им стандартный цвет и убирая текст
     for button in buttons:
@@ -56,7 +55,7 @@ def check_miniwinner(fr):
     return False
 
 def check_draw():
-    return sum(framesFall) == 81
+    return sum(framesFUll) == 81
 
 def update_board_colors():
     for i in range(81):
@@ -74,23 +73,17 @@ def on_click(current_button):
     global current_player, permission
     current_board = current_button // 9  # В каком мини поли проходит нынешнее нажатие кнопки
     next_board = current_button % 9
-    
+
     if buttons[current_button]['text'] == "" and (permission == (current_board) or permission == -1):
         buttons[current_button]['text'] = current_player  # Записываем символ игрока (X или O)
-        framesFall[current_board] += 1
+        framesFUll[current_board] += 1
 
-        if framesFall[next_board] == 9:
+        if framesFUll[next_board] == 9:
             permission = -1
         else:
             permission = next_board
 
         update_board_colors()
-
-        # Меняем игрока
-        if current_player == "X":
-            current_player = "O"
-        else:
-            current_player = "X"
 
         if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Проверяем победу
             framesWin[current_board] = current_player
@@ -98,12 +91,19 @@ def on_click(current_button):
         if check_winner():
             messagebox.showinfo("WIN!", f"WIN {current_player}!")  # Всплывающее окно с победителем
             reset_game()
+            return
         elif check_draw():
             messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Всплывающее окно с победителем
             reset_game()
+            return
+
+        # Меняем игрока
+        if current_player == "X":
+            current_player = "O"
+        else:
+            current_player = "X"
 
 for i in range(9):
-    # Frame = большой квадрат
     frame = tk.Frame(
         root,
         bg="black",
