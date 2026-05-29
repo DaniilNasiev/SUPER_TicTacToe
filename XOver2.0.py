@@ -68,28 +68,23 @@ def update_board_colors():
         else:
             buttons[i].config(bg=DEFAULT_COLOR)
 
-def can_click(target, current_board):
-    global permission
-    if fremesFall[target] == 9 or (fremesFall[current_board] == 8 and target == current_board):
-        permission = -1
-        return True
-    elif permission == (current_board) or permission == -1:
-        permission = target
-        return True
-    else:
-        return False
-
 def on_click(current_button):
-    global current_player
+    global current_player, permission
     current_board = current_button // 9  # В каком мини поли проходит нынешнее нажатие кнопки
     next_board = current_button % 9
-    if buttons[current_button]['text'] == "" and can_click(next_board, current_board):
-        buttons[current_button]['text']  = current_player  # Записываем символ игрока (X или O)
-        update_board_colors()
+    if buttons[current_button]['text'] == "" and (permission == (current_board) or permission == -1):
+        buttons[current_button]['text'] = current_player  # Записываем символ игрока (X или O)
         fremesFall[current_board] += 1
+
+        if fremesFall[next_board] == 9:
+            permission = -1
+        else:
+            permission = next_board
+
+        update_board_colors()
+
         if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Проверяем победу
             framesWin[current_board] = current_player
-
             if check_winner():
                 messagebox.showinfo("WIN!", f"WIN {current_player}!")  # Всплывающее окно с победителем
                 reset_game()
