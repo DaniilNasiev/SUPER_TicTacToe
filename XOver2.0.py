@@ -11,7 +11,7 @@ current_player = "X"  # Первым ходит "X"
 buttons = []  # Сюда будем сохранять все кнопки
 root.configure(bg="black")
 framesWin = [''] * 9
-fremesFall = [0] * 9
+framesFall = [0] * 9
 permission = -1
 ACTIVE_COLOR = "red"
 LOCKED_COLOR = "lightgreen"
@@ -19,10 +19,10 @@ DEFAULT_COLOR = "white"
 
 
 def reset_game():
-    global current_player, permission, framesWin, buttons, fremesFall
+    global current_player, permission, framesWin, buttons, framesFall
     current_player = "X"
     framesWin = [''] * 9
-    fremesFall = [0] * 9
+    framesFall = [0] * 9
     permission = -1
     # Очищаем все кнопки, возвращая им стандартный цвет и убирая текст
     for button in buttons:
@@ -56,11 +56,13 @@ def check_miniwinner(fr):
     return False
 
 def check_draw():
-    return sum(fremesFall) == 81
+    return sum(framesFall) == 81
 
 def update_board_colors():
     for i in range(81):
         board_idx = i // 9
+        if buttons[i]['bg'] == LOCKED_COLOR:
+            continue
         if buttons[i]['text'] != '':
             buttons[i].config(bg=DEFAULT_COLOR)
         elif permission == -1 or permission == board_idx:
@@ -72,30 +74,33 @@ def on_click(current_button):
     global current_player, permission
     current_board = current_button // 9  # В каком мини поли проходит нынешнее нажатие кнопки
     next_board = current_button % 9
+    
     if buttons[current_button]['text'] == "" and (permission == (current_board) or permission == -1):
         buttons[current_button]['text'] = current_player  # Записываем символ игрока (X или O)
-        fremesFall[current_board] += 1
+        framesFall[current_board] += 1
 
-        if fremesFall[next_board] == 9:
+        if framesFall[next_board] == 9:
             permission = -1
         else:
             permission = next_board
 
         update_board_colors()
 
-        if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Проверяем победу
-            framesWin[current_board] = current_player
-            if check_winner():
-                messagebox.showinfo("WIN!", f"WIN {current_player}!")  # Всплывающее окно с победителем
-                reset_game()
-        if check_draw():
-            messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Всплывающее окно с победителем
-            reset_game()
         # Меняем игрока
         if current_player == "X":
             current_player = "O"
         else:
             current_player = "X"
+
+        if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Проверяем победу
+            framesWin[current_board] = current_player
+
+        if check_winner():
+            messagebox.showinfo("WIN!", f"WIN {current_player}!")  # Всплывающее окно с победителем
+            reset_game()
+        elif check_draw():
+            messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Всплывающее окно с победителем
+            reset_game()
 
 for i in range(9):
     # Frame = большой квадрат
