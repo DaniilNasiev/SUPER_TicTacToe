@@ -58,36 +58,34 @@ def check_miniwinner(fr):
 def check_draw():
     return sum(fremesFall) == 81
 
-def can_click(target, current_board, idx):
-    global permission, current_player
+def update_board_colors():
+    for i in range(81):
+        board_idx = i // 9
+        if buttons[i]['text'] != '':
+            buttons[i].config(bg=DEFAULT_COLOR)
+        elif permission == -1 or permission == board_idx:
+            buttons[i].config(bg=ACTIVE_COLOR)
+        else:
+            buttons[i].config(bg=DEFAULT_COLOR)
+
+def can_click(target, current_board):
+    global permission
     if fremesFall[target] == 9 or (fremesFall[current_board] == 8 and target == current_board):
         permission = -1
-        for i in range(len(buttons)):
-            if buttons[i]["bg"] != LOCKED_COLOR:
-                if buttons[i]['text'] == '' and i != idx:
-                    buttons[i].config(bg=ACTIVE_COLOR)
-                else:
-                    buttons[i].config(bg=DEFAULT_COLOR)
         return True
     elif permission == (current_board) or permission == -1:
-        for i in range(len(buttons)):
-            if buttons[i]["bg"] != LOCKED_COLOR:
-                if (i >= target * 9) and (i < (target + 1) * 9) and buttons[i]['text'] == '' and i != idx:
-                    buttons[i].config(bg=ACTIVE_COLOR)
-                else:
-                    buttons[i].config(bg=DEFAULT_COLOR)
         permission = target
         return True
     else:
         return False
 
-
 def on_click(current_button):
     global current_player
     current_board = current_button // 9  # В каком мини поли проходит нынешнее нажатие кнопки
     next_board = current_button % 9
-    if buttons[current_button]['text'] == "" and can_click(next_board, current_board, current_button):
+    if buttons[current_button]['text'] == "" and can_click(next_board, current_board):
         buttons[current_button]['text']  = current_player  # Записываем символ игрока (X или O)
+        update_board_colors()
         fremesFall[current_board] += 1
         if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Проверяем победу
             framesWin[current_board] = current_player
