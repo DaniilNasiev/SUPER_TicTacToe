@@ -1,14 +1,14 @@
 import tkinter as tk
 from tkinter import messagebox
 
-# Настройка окна
+# Window setup
 root = tk.Tk()
 root.title("SUPER TicTacToe")
 icon_image = tk.PhotoImage(file="XOicon.png")
 root.iconphoto(False, icon_image)
 
-current_player = "X"  # Первым ходит "X"
-buttons = []  # Сюда будем сохранять все кнопки
+current_player = "X"  # "X" moves first
+buttons = []  # Here we will store all the buttons
 root.configure(bg="black")
 framesWin = [''] * 9
 framesFUll = [0] * 9
@@ -23,15 +23,15 @@ def reset_game():
     framesWin = [''] * 9
     framesFUll = [0] * 9
     permission = -1
-    # Очищаем все кнопки, возвращая им стандартный цвет и убирая текст
+    # Clear all buttons, restoring their default color and removing text
     for button in buttons:
         button.config(text="", bg=ACTIVE_COLOR)
 
 def check_winner():
     winning_combinations = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Горизонтальные линии
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Вертикальные линии
-        [0, 4, 8], [2, 4, 6]  # Диагональные линии
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontal lines
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertical lines
+        [0, 4, 8], [2, 4, 6]  # Diagonal lines
     ]
     for combo in winning_combinations:
         a, b, c = combo
@@ -41,9 +41,9 @@ def check_winner():
 
 def check_miniwinner(fr):
     winning_combinations = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Горизонтальные линии
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Вертикальные линии
-        [0, 4, 8], [2, 4, 6]              # Диагональные линии
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontal lines
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertical lines
+        [0, 4, 8], [2, 4, 6]              # Diagonal lines
     ]
     for combo in winning_combinations:
         a, b, c = combo
@@ -71,11 +71,11 @@ def update_board_colors():
 
 def on_click(current_button):
     global current_player, permission
-    current_board = current_button // 9  # В каком мини поли проходит нынешнее нажатие кнопки
+    current_board = current_button // 9  # Which mini-grid the current click belongs to
     next_board = current_button % 9
 
     if buttons[current_button]['text'] == "" and (permission == (current_board) or permission == -1):
-        buttons[current_button]['text'] = current_player  # Записываем символ игрока (X или O)
+        buttons[current_button]['text'] = current_player  # Write the player symbol (X or O)
         framesFUll[current_board] += 1
 
         if framesFUll[next_board] == 9:
@@ -85,74 +85,106 @@ def on_click(current_button):
 
         update_board_colors()
 
-        if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Проверяем победу
+        if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Check for win
             framesWin[current_board] = current_player
 
         if check_winner():
-            messagebox.showinfo("WIN!", f"WIN {current_player}!")  # Всплывающее окно с победителем
+            messagebox.showinfo("WIN!", f"WIN {current_player}!")  # Window with the winner
             reset_game()
             return
         elif check_draw():
-            messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Всплывающее окно с победителем
+            messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Window with the draw
             reset_game()
             return
 
-        # Меняем игрока
+        # Switch player
         if current_player == "X":
             current_player = "O"
         else:
             current_player = "X"
 
-for i in range(9):
-    frame = tk.Frame(
+def game_start():
+
+    menu_frame.destroy()
+
+    for i in range(9):
+        frame = tk.Frame(
+            root,
+            bg="black",
+            bd=3
+        )
+
+        frame.grid(
+            row=i//3,
+            column=i%3,
+            padx=5,
+            pady=5
+        )
+        # 9 small buttons inside the grid
+        for j in range(9):
+            button = tk.Button(
+                frame,
+                text="",
+                font=("Arial", 20),
+                width=3,
+                height=1,
+                bg=ACTIVE_COLOR,
+            )
+
+            button.grid(
+                row=j//3,
+                column=j%3,
+                padx=1,
+                pady=1
+            )
+            count = (i * 9) + j
+            button.config(
+                command=lambda idx=count: on_click(idx)
+            )
+            buttons.append(button)  # Add button to the list
+
+
+    reset_button = tk.Button(
         root,
-        bg="black",
-        bd=3
+        text="Новая игра",
+        font=("Helvetica", 12, "bold"),
+        bg="blue",
+        fg="white",
+        activeforeground="white",
+        bd=0,
+        relief="flat",
+        pady=8,
+        command=reset_game
     )
+    reset_button.grid(row=3, column=0, columnspan=3, sticky="we")
 
-    frame.grid(
-        row=i//3,
-        column=i%3,
-        padx=5,
-        pady=5
-    )
-    # 9 маленьких кнопок внутр квадрата
-    for j in range(9):
-        button = tk.Button(
-            frame,
-            text="",
-            font=("Arial", 20),
-            width=3,
-            height=1,
-            bg=ACTIVE_COLOR,
-        )
+# Create startup menu widgets
+menu_frame = tk.Frame(root, bg="black")
+menu_frame.pack(padx=20, pady=20)
 
-        button.grid(
-            row=j//3,
-            column=j%3,
-            padx=1,
-            pady=1
-        )
-        count = (i * 9) + j
-        button.config(
-            command=lambda idx=count: on_click(idx)
-        )
-        buttons.append(button)  # Добавляем кнопку в список
-
-
-reset_button = tk.Button(
-    root,
-    text="Новая игра",
-    font=("Helvetica", 12, "bold"),
-    bg="blue",
+title_label = tk.Label(
+    menu_frame,
+    text="SUPER TicTacToe",
+    font=("Arial", 24, "bold"),
     fg="white",
-    activeforeground="white",
-    bd=0,
-    relief="flat",
-    pady=8,
-    command=reset_game
+    bg="black"
 )
 
-reset_button.grid(row=3, column=0, columnspan=3, sticky="we")
-# Запуск главного цикла программы
+title_label.pack(pady=40)
+
+start_button = tk.Button(
+    menu_frame,
+    text="GAME START",
+    font=("Arial", 16, "bold"),
+    bg="red",
+    fg="white",
+    activebackground="darkred",
+    activeforeground="white",
+    width=15,
+    height=2,
+    command=game_start
+)
+start_button.pack(pady=20)
+
+# Start the main loop of the program
 root.mainloop()
