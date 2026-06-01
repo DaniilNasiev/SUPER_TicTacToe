@@ -14,8 +14,8 @@ framesWin = [''] * 9
 framesFUll = [0] * 9
 permission = -1
 ACTIVE_COLOR = "red"
-LOCKED_COLOR = "lightgreen"
 DEFAULT_COLOR = "white"
+WIN_COLOR = {"X": "lightgreen", "O": "#FFC400"}
 
 def reset_game():
     global current_player, permission, framesWin, buttons, framesFUll
@@ -48,9 +48,9 @@ def check_miniwinner(fr):
     for combo in winning_combinations:
         a, b, c = combo
         if fr[a]["text"] == fr[b]["text"] == fr[c]["text"] != "":
-            fr[a].config(bg=LOCKED_COLOR)
-            fr[b].config(bg=LOCKED_COLOR)
-            fr[c].config(bg=LOCKED_COLOR)
+            fr[a].config(bg=WIN_COLOR[current_player])
+            fr[b].config(bg=WIN_COLOR[current_player])
+            fr[c].config(bg=WIN_COLOR[current_player])
             return True
     return False
 
@@ -60,7 +60,7 @@ def check_draw():
 def update_board_colors():
     for i in range(81):
         board_idx = i // 9
-        if buttons[i]['bg'] == LOCKED_COLOR:
+        if buttons[i]['bg'] in WIN_COLOR.values():
             continue
         if buttons[i]['text'] != '':
             buttons[i].config(bg=DEFAULT_COLOR)
