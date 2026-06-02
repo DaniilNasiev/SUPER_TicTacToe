@@ -76,12 +76,14 @@ def on_click(current_button):
 
     if framesWin[current_board] == "" and buttons[current_button]['text'] == "" and (permission == (current_board) or permission == -1):
         buttons[current_button]['text'] = current_player  # Write the player symbol (X or O)
-        framesFUll[current_board] += 1
 
-        if framesWin[current_board] == '' and check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Check for win
+        if check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Check for win
             framesWin[current_board] = current_player
+            framesFUll[current_board] = 9
+        else:
+            framesFUll[current_board] += 1
 
-        if framesWin[next_board] != '':
+        if framesFUll[next_board] == 9:
             permission = -1
         else:
             permission = next_board
