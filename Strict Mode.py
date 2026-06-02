@@ -16,6 +16,7 @@ permission = -1
 ACTIVE_COLOR = "red"
 DEFAULT_COLOR = "white"
 WIN_COLOR = {"X": "lightgreen", "O": "#FFC400"}
+winner_labels = {}
 
 def reset_game():
     global current_player, permission, framesWin, buttons, framesFUll
@@ -23,9 +24,16 @@ def reset_game():
     framesWin = [''] * 9
     framesFUll = [0] * 9
     permission = -1
+    for label in winner_labels.values():
+        label.destroy()
+    winner_labels.clear()
     # Clear all buttons, restoring their default color and removing text
-    for button in buttons:
-        button.config(text="", bg=ACTIVE_COLOR)
+    for i in range(81):
+        cell_idx = i % 9
+        row = cell_idx // 3
+        col = cell_idx % 3
+        buttons[i].grid(row=row, column=col, padx=1, pady=1)
+        buttons[i].config(text="", bg=ACTIVE_COLOR)
 
 def check_winner():
     winning_combinations = [
@@ -69,6 +77,28 @@ def update_board_colors():
         else:
             buttons[i].config(bg=DEFAULT_COLOR)
 
+
+def draw_large_winner(idx):
+    global winner_labels
+
+    frame = buttons[idx * 9].master
+
+    for j in range(9):
+        buttons[idx * 9 + j].grid_forget()
+
+    color = WIN_COLOR[current_player]
+    lbl = tk.Label(
+        frame,
+        text=current_player,
+        font=("Arial", 45, "bold"),
+        bg=color,
+        fg="black",
+        width=4,
+        height=2
+    )
+    lbl.grid(row=0, column=0, rowspan=3, columnspan=3, sticky="nsew")
+    winner_labels[idx] = lbl
+
 def on_click(current_button):
     global current_player, permission
     current_board = current_button // 9  # Which mini-grid the current click belongs to
@@ -79,6 +109,7 @@ def on_click(current_button):
 
         if check_miniwinner(buttons[current_board * 9:(current_board + 1) * 9]):  # Check for win
             framesWin[current_board] = current_player
+            draw_large_winner(current_board)
             framesFUll[current_board] = 9
         else:
             framesFUll[current_board] += 1
