@@ -17,13 +17,20 @@ ACTIVE_COLOR = "red"
 DEFAULT_COLOR = "white"
 WIN_COLOR = {"X": "lightgreen", "O": "#FFC400"}
 winner_labels = {}
+winning_combinations = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontal lines
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertical lines
+        [0, 4, 8], [2, 4, 6]  # Diagonal lines
+    ]
+turn_label = None
 
 def reset_game():
-    global current_player, permission, framesWin, buttons, framesFUll
+    global current_player, permission, framesWin, buttons, framesFUll, turn_label
     current_player = "X"
     framesWin = [''] * 9
     framesFUll = [0] * 9
     permission = -1
+    turn_label.config(text=f"Move: {current_player}", fg=WIN_COLOR[current_player])
     for label in winner_labels.values():
         label.destroy()
     winner_labels.clear()
@@ -36,11 +43,6 @@ def reset_game():
         buttons[i].config(text="", bg=ACTIVE_COLOR)
 
 def check_winner():
-    winning_combinations = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontal lines
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertical lines
-        [0, 4, 8], [2, 4, 6]  # Diagonal lines
-    ]
     for combo in winning_combinations:
         a, b, c = combo
         if framesWin[a] == framesWin[b]== framesWin[c] != "":
@@ -48,11 +50,6 @@ def check_winner():
     return False
 
 def check_miniwinner(fr):
-    winning_combinations = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Horizontal lines
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertical lines
-        [0, 4, 8], [2, 4, 6]              # Diagonal lines
-    ]
     for combo in winning_combinations:
         a, b, c = combo
         if fr[a]["text"] == fr[b]["text"] == fr[c]["text"] != "":
@@ -136,8 +133,10 @@ def on_click(current_button):
         else:
             current_player = "X"
 
-def game_start():
+        turn_label.config(text=f"Move: {current_player}", fg=WIN_COLOR[current_player])
 
+def game_start():
+    global turn_label
     menu_frame.destroy()
 
     for i in range(9):
@@ -176,11 +175,13 @@ def game_start():
             )
             buttons.append(button)  # Add button to the list
 
+    bottom_frame = tk.Frame(root, bg="black")
+    bottom_frame.grid(row=3, column=0, columnspan=3, sticky="we", pady=10)
 
     reset_button = tk.Button(
-        root,
-        text="Новая игра",
-        font=("Helvetica", 12, "bold"),
+        bottom_frame,
+        text="Restart",
+        font=("Arial", 20, "bold"),
         bg="blue",
         fg="white",
         activeforeground="white",
@@ -189,7 +190,19 @@ def game_start():
         pady=8,
         command=reset_game
     )
-    reset_button.grid(row=3, column=0, columnspan=3, sticky="we")
+    reset_button.pack(side="left", expand=True, fill="x", padx=5)
+
+    # Индикатор текущего хода (рядом с кнопкой перезапуска)
+    turn_label = tk.Label(
+        bottom_frame,
+        text=f"Move: {current_player}",
+        font=("Arial", 14, "bold"),
+        bg="black",
+        fg=WIN_COLOR[current_player],
+        padx=15
+    )
+
+    turn_label.pack(side="right")
 
 # Create startup menu widgets
 menu_frame = tk.Frame(root, bg="black")
