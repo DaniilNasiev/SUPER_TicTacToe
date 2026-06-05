@@ -61,8 +61,6 @@ class Strict_Mode:
     def update_board_colors(self):
         for i in range(81):
             board_idx = i // 9
-            if self.buttons[i]['bg'] in WIN_COLOR.values():
-                continue
             if self.buttons[i]['text'] != '' or self.framesWin[board_idx] != "":
                 self.buttons[i].config(bg=DEFAULT_COLOR)
             elif self.permission == -1 or self.permission == board_idx:
@@ -200,10 +198,164 @@ class Strict_Mode:
 
         self.turn_label.pack(side="right")
 
+class Free_Mode:
+    def __init__(self):
+        self.root = root
+
+        self.current_player = "X"
+        self.buttons = []
+
+        self.framesWin = [''] * 9
+        self.framesFUll = [0] * 9
+
+        self.permission = -1
+        self.winner_labels = {}
+        self.turn_label = None
+
+    def reset_game(self):
+        self.current_player = "X"
+        self.framesWin = [''] * 9
+        self.framesFUll = [0] * 9
+        self.permission = -1
+
+        self.turn_label.config(
+            text=f"Move: {self.current_player}",
+            fg=WIN_COLOR[self.current_player]
+        )
+
+        for button in self.buttons:
+            button.config(text="", bg=ACTIVE_COLOR)
+
+    def check_winner(self):
+        for combo in winning_combinations:
+            a, b, c = combo
+            if self.framesWin[a] == self.framesWin[b] == self.framesWin[c] != "":
+                return True
+        return False
+
+    def check_miniwinner(self, fr):
+        for combo in winning_combinations:
+            a, b, c = combo
+            if fr[a]["text"] == fr[b]["text"] == fr[c]["text"] != "":
+                fr[a].config(bg=WIN_COLOR[self.current_player])
+                fr[b].config(bg=WIN_COLOR[self.current_player])
+                fr[c].config(bg=WIN_COLOR[self.current_player])
+                return True
+        return False
+
+    def check_draw(self):
+        return sum(self.framesFUll) == 81
+
+    def update_board_colors(self):
+        for i in range(81):
+            board_idx = i // 9
+
+            if self.buttons[i]['bg'] in WIN_COLOR.values():
+                continue
+            if self.buttons[i]['text'] != '':
+                self.buttons[i].config(bg=DEFAULT_COLOR)
+
+            elif self.permission == -1 or self.permission == board_idx:
+                self.buttons[i].config(bg=ACTIVE_COLOR)
+
+            else:
+                self.buttons[i].config(bg=DEFAULT_COLOR)
+
+    def on_click(self, current_button):
+        current_board = current_button // 9
+        next_board = current_button % 9
+
+        if self.buttons[current_button]['text'] == "" and (
+                self.permission == current_board or self.permission == -1
+        ):
+            self.buttons[current_button]['text'] = self.current_player
+
+            self.framesFUll[current_board] += 1
+
+            if self.framesFUll[next_board] == 9:
+                self.permission = -1
+            else:
+                self.permission = next_board
+
+            self.update_board_colors()
+
+            mini = self.buttons[current_board * 9:(current_board + 1) * 9]
+
+            if self.framesWin[current_board] == '' and self.check_miniwinner(mini):
+                self.framesWin[current_board] = self.current_player
+
+            if self.check_winner():
+                messagebox.showinfo("WIN!", f"WIN {self.current_player}!")
+                self.reset_game()
+                return
+
+            elif self.check_draw():
+                messagebox.showinfo("DRAW!", "DRAW!!!!")
+                self.reset_game()
+                return
+
+            self.current_player = "O" if self.current_player == "X" else "X"
+
+            self.turn_label.config(
+                text=f"Move: {self.current_player}",
+                fg=WIN_COLOR[self.current_player]
+            )
+
+    def game_start(self):
+        for i in range(9):
+            frame = tk.Frame(self.root, bg="black", bd=3)
+
+            frame.grid(row=i // 3, column=i % 3, padx=5, pady=5)
+
+            for j in range(9):
+                button = tk.Button(
+                    frame,
+                    text="",
+                    font=("Arial", 20),
+                    width=3,
+                    height=1,
+                    bg= ACTIVE_COLOR,
+                )
+
+                button.grid(row=j // 3, column=j % 3, padx=1, pady=1)
+
+                count = (i * 9) + j
+
+                button.config(command=lambda idx=count: self.on_click(idx))
+
+                self.buttons.append(button)
+
+        bottom_frame = tk.Frame(self.root, bg="black")
+        bottom_frame.grid(row=3, column=0, columnspan=3, sticky="we", pady=10)
+
+        reset_button = tk.Button(
+            bottom_frame,
+            text="Restart",
+            font=("Arial", 20, "bold"),
+            bg="blue",
+            fg="white",
+            command=self.reset_game
+        )
+        reset_button.pack(side="left", expand=True, fill="x", padx=5)
+
+        self.turn_label = tk.Label(
+            bottom_frame,
+            text=f"Move: {self.current_player}",
+            font=("Arial", 14, "bold"),
+            bg="black",
+            fg=WIN_COLOR[self.current_player],
+            padx=15
+        )
+        self.turn_label.pack(side="right")
 
 def StrictMode():
     menu_frame.destroy()
     game = Strict_Mode()
+    game.game_start()
+
+def FreeMode():
+    menu_frame.destroy()
+    game = Free_Mode()
     game.game_start()
 
 # Create startup menu widgets
@@ -244,6 +396,7 @@ free_button = tk.Button(
     activeforeground="white",
     width=15,
     height=2,
+    command=FreeMode
 )
 free_button.pack(pady=20)
 
@@ -259,5 +412,6 @@ settings_button = tk.Button(
     height=2,
 )
 settings_button.pack(pady=20)
+
 # Start the main loop of the program
 root.mainloop()
