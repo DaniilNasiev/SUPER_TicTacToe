@@ -256,11 +256,11 @@ def game_start(k):
             )
             state.buttons.append(button)  # Add button to the list
 
-    bottom_frame = tk.Frame(root, bg="black")
-    bottom_frame.grid(row=3, column=0, columnspan=3, sticky="we", pady=10)
+    bott_frame = tk.Frame(root, bg="black")
+    bott_frame.grid(row=3, column=0, columnspan=3, sticky="we", pady=10)
 
     reset_button = tk.Button(
-        bottom_frame,
+        bott_frame,
         text="Restart",
         font=("Arial", 20, "bold"),
         bg="blue",
@@ -275,7 +275,7 @@ def game_start(k):
 
     # Индикатор текущего хода (рядом с кнопкой перезапуска)
     state.turn_label = tk.Label(
-        bottom_frame,
+        bott_frame,
         text=f"Move: {state.current_player}",
         font=("Arial", 14, "bold"),
         bg="black",
@@ -285,60 +285,84 @@ def game_start(k):
 
     state.turn_label.pack(side="right")
 
-# Create startup menu widgets
+    bott_frame = tk.Frame(root, bg="black")
+    bott_frame.grid(row=4, column=0, columnspan=3, sticky="we", pady=10)
+
+    return_button = tk.Button(
+        bott_frame,
+        text="Main Menu",
+        font=("Arial", 20, "bold"),
+        bg="green",
+        fg="white",
+        activeforeground="white",
+        bd=0,
+        relief="flat",
+        pady=8,
+        command=create_menu
+    )
+    return_button.pack(side="left", expand=True, fill="x", padx=5)
+
 menu_frame = tk.Frame(root, bg="black")
-menu_frame.pack(padx=20, pady=20)
 
-title_label = tk.Label(
-    menu_frame,
-    text="SUPER TicTacToe",
-    font=("Arial", 24, "bold"),
-    fg="white",
-    bg="black"
-)
+def create_menu():
+    global menu_frame
+    for widget in root.winfo_children():
+        widget.destroy()
+    # Create startup menu widgets
+    menu_frame = tk.Frame(root, bg="black")
+    menu_frame.pack(padx=20, pady=20)
 
-title_label.pack(pady=40)
+    title_label = tk.Label(
+        menu_frame,
+        text="SUPER TicTacToe",
+        font=("Arial", 24, "bold"),
+        fg="white",
+        bg="black"
+    )
 
-strict_button = tk.Button(
-    menu_frame,
-    text="Strict Mode",
-    font=("Arial", 16, "bold"),
-    bg="red",
-    fg="white",
-    activebackground="darkred",
-    activeforeground="white",
-    width=15,
-    height=2,
-    command=lambda i=1: game_start(1)
-)
-strict_button.pack(pady=20)
+    title_label.pack(pady=40)
 
-free_button = tk.Button(
-    menu_frame,
-    text="Free Mode",
-    font=("Arial", 16, "bold"),
-    bg="blue",
-    fg="white",
-    activebackground="darkred",
-    activeforeground="white",
-    width=15,
-    height=2,
-    command=lambda i=2: game_start(2)
-)
-free_button.pack(pady=20)
+    strict_button = tk.Button(
+        menu_frame,
+        text="Strict Mode",
+        font=("Arial", 16, "bold"),
+        bg="red",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+        command=lambda i=1: game_start(1)
+    )
+    strict_button.pack(pady=20)
 
-settings_button = tk.Button(
-    menu_frame,
-    text="Game Settings",
-    font=("Arial", 16, "bold"),
-    bg="blue",
-    fg="white",
-    activebackground="darkred",
-    activeforeground="white",
-    width=15,
-    height=2,
-)
-settings_button.pack(pady=20)
+    free_button = tk.Button(
+        menu_frame,
+        text="Free Mode",
+        font=("Arial", 16, "bold"),
+        bg="blue",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+        command=lambda i=2: game_start(2)
+    )
+    free_button.pack(pady=20)
 
+    settings_button = tk.Button(
+        menu_frame,
+        text="Game Settings",
+        font=("Arial", 16, "bold"),
+        bg="blue",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+    )
+    settings_button.pack(pady=20)
+
+create_menu()
 # Start the main loop of the program
 root.mainloop()
