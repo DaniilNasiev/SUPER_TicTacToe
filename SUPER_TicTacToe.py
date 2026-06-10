@@ -4,8 +4,6 @@ from tkinter import messagebox
 # Window setup
 root = tk.Tk()
 root.title("SUPER TicTacToe")
-icon_image = tk.PhotoImage(file="XOicon.png")
-root.iconphoto(False, icon_image)
 
 root.configure(bg="black")
 ACTIVE_COLOR = "red"
@@ -19,7 +17,6 @@ WINNING_COMBINATIONS = [
 
 class GameState:
     def __init__(self):
-
         self.current_player = "X"
         self.buttons = []
 
@@ -49,19 +46,19 @@ class GameState:
             self.buttons[i].grid(row=row, column=col, padx=1, pady=1)
             self.buttons[i].config(text="", bg=ACTIVE_COLOR)
 
-class StrictMode:
-    def __init__(self, state):
-        self.state = state
-
     def check_winner(self):
         for combo in WINNING_COMBINATIONS:
             a, b, c = combo
-            if self.state.framesWin[a] == self.state.framesWin[b] == self.state.framesWin[c] != "":
+            if self.framesWin[a] == self.framesWin[b] == self.framesWin[c] != "":
                 return True
         return False
 
     def check_draw(self):
-        return sum(self.state.framesFUll) == 81
+        return sum(self.framesFUll) == 81
+
+class StrictMode:
+    def __init__(self, state):
+        self.state = state
 
     def update_board_colors(self):
         for i in range(81):
@@ -120,11 +117,11 @@ class StrictMode:
 
             self.update_board_colors()
 
-            if self.check_winner():
+            if self.state.check_winner():
                 messagebox.showinfo("WIN!", f"WIN {self.state.current_player}!")  # Window with the winner
                 self.state.reset_game()
                 return
-            elif self.check_draw():
+            elif self.state.check_draw():
                 messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Window with the draw
                 self.state.reset_game()
                 return
@@ -141,13 +138,6 @@ class FreeMode:
     def __init__(self, state):
         self.state = state
 
-    def check_winner(self):
-        for combo in WINNING_COMBINATIONS:
-            a, b, c = combo
-            if self.state.framesWin[a] == self.state.framesWin[b] == self.state.framesWin[c] != "":
-                return True
-        return False
-
     def check_miniwinner(self, fr):
         for combo in WINNING_COMBINATIONS:
             a, b, c = combo
@@ -157,9 +147,6 @@ class FreeMode:
                 fr[c].config(bg=WIN_COLOR[self.state.current_player])
                 return True
         return False
-
-    def check_draw(self):
-        return sum(self.state.framesFUll) == 81
 
     def update_board_colors(self):
         for i in range(81):
@@ -196,12 +183,12 @@ class FreeMode:
             if self.state.framesWin[current_board] == '' and self.check_miniwinner(self.state.buttons[current_board * 9:(current_board + 1) * 9]):  # Check for win
                 self.state.framesWin[current_board] = self.state.current_player
 
-            if self.check_winner():
+            if self.state.check_winner():
                 messagebox.showinfo("WIN!", f"WIN {self.state.current_player}!")
                 self.state.reset_game()
                 return
 
-            elif self.check_draw():
+            elif self.state.check_draw():
                 messagebox.showinfo("DRAW!", "DRAW!!!!")
                 self.state.reset_game()
                 return
@@ -216,10 +203,10 @@ class FreeMode:
 
 MODE = {1: StrictMode, 2: FreeMode}
 
-def game_start(k):
+def game_start(m):
     menu_frame.destroy()
     state = GameState()
-    game = MODE[k](state)
+    game = MODE[m](state)
     for i in range(9):
         frame = tk.Frame(
             root,
@@ -256,11 +243,11 @@ def game_start(k):
             )
             state.buttons.append(button)  # Add button to the list
 
-    bott_frame = tk.Frame(root, bg="black")
-    bott_frame.grid(row=3, column=0, columnspan=3, sticky="we", pady=10)
+    bottom_frame = tk.Frame(root, bg="black")
+    bottom_frame.grid(row=3, column=0, columnspan=3, sticky="we", pady=10)
 
     reset_button = tk.Button(
-        bott_frame,
+        bottom_frame,
         text="Restart",
         font=("Arial", 20, "bold"),
         bg="blue",
@@ -275,7 +262,7 @@ def game_start(k):
 
     # Индикатор текущего хода (рядом с кнопкой перезапуска)
     state.turn_label = tk.Label(
-        bott_frame,
+        bottom_frame,
         text=f"Move: {state.current_player}",
         font=("Arial", 14, "bold"),
         bg="black",
@@ -285,11 +272,11 @@ def game_start(k):
 
     state.turn_label.pack(side="right")
 
-    bott_frame = tk.Frame(root, bg="black")
-    bott_frame.grid(row=4, column=0, columnspan=3, sticky="we", pady=10)
+    bottom_frame = tk.Frame(root, bg="black")
+    bottom_frame.grid(row=4, column=0, columnspan=3, sticky="we", pady=10)
 
     return_button = tk.Button(
-        bott_frame,
+        bottom_frame,
         text="Main Menu",
         font=("Arial", 20, "bold"),
         bg="green",
@@ -332,7 +319,7 @@ def create_menu():
         activeforeground="white",
         width=15,
         height=2,
-        command=lambda i=1: game_start(1)
+        command=lambda: game_start(1)
     )
     strict_button.pack(pady=20)
 
@@ -346,13 +333,13 @@ def create_menu():
         activeforeground="white",
         width=15,
         height=2,
-        command=lambda i=2: game_start(2)
+        command=lambda: game_start(2)
     )
     free_button.pack(pady=20)
 
-    settings_button = tk.Button(
+    rule_button = tk.Button(
         menu_frame,
-        text="Game Settings",
+        text="Rule",
         font=("Arial", 16, "bold"),
         bg="blue",
         fg="white",
@@ -360,8 +347,40 @@ def create_menu():
         activeforeground="white",
         width=15,
         height=2,
+        command=rule
     )
-    settings_button.pack(pady=20)
+    rule_button.pack(pady=20)
+
+    Setting_button = tk.Button(
+        menu_frame,
+        text="Game Setting",
+        font=("Arial", 16, "bold"),
+        bg="blue",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+        command=rule
+    )
+    Setting_button.pack(pady=20)
+
+def rule():
+    rules_window = tk.Toplevel(root)
+    rules_window.title("Rules")
+    rules_window.geometry("500x500")
+
+    text = tk.Text(rules_window, wrap="word")
+    text.pack(expand=True, fill="both")
+
+    text.insert("1.0", """
+    
+    """)
+
+    text.config(state="disabled")
+    return
+
+
 
 create_menu()
 # Start the main loop of the program
