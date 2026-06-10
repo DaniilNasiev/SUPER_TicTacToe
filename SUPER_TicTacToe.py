@@ -14,6 +14,7 @@ WINNING_COMBINATIONS = [
         [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Vertical lines
         [0, 4, 8], [2, 4, 6]  # Diagonal lines
     ]
+FirstMove = 'X'
 
 class GameState:
     def __init__(self):
@@ -351,7 +352,7 @@ def create_menu():
     )
     rule_button.pack(pady=20)
 
-    Setting_button = tk.Button(
+    gameset_button = tk.Button(
         menu_frame,
         text="Game Setting",
         font=("Arial", 16, "bold"),
@@ -361,9 +362,9 @@ def create_menu():
         activeforeground="white",
         width=15,
         height=2,
-        command=rule
+        command=settinggame
     )
-    Setting_button.pack(pady=20)
+    gameset_button.pack(pady=20)
 
 def rule():
     rules_window = tk.Toplevel(root)
@@ -380,7 +381,23 @@ def rule():
     text.config(state="disabled")
     return
 
-
+def settinggame():
+    menu_frame.destroy()
+    setting_frame = tk.Frame(root, bg="black")
+    setting_frame.pack(padx=20, pady=20)
+    language_button = tk.Button(
+        setting_frame,
+        text="Game Setting",
+        font=("Arial", 16, "bold"),
+        bg="blue",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+        command=rule
+    )
+    language_button.pack(pady=20)
 
 create_menu()
 # Start the main loop of the program
