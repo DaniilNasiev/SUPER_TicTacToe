@@ -16,9 +16,47 @@ WINNING_COMBINATIONS = [
     ]
 FirstMove = 'X'
 
+current_lang = 'en'
+LANG = {
+    'en': {
+        'language_button': 'Language: EN',
+        'strict_mode': 'Strict Mode',
+        'free_mode': 'Free Mode',
+        'rule': 'Rule',
+        'game_setting': 'Game Setting',
+        'first_move': 'First Move: {}',
+        'return': 'Return',
+        'restart': 'Restart',
+        'main_menu': 'Main Menu',
+        'move': 'Move',
+        'rules_title': 'Rules',
+        'win_title': 'WIN!',
+        'win_msg': 'WIN {}!',
+        'draw_title': 'DRAW!',
+        'draw_msg': 'DRAW!!!!'
+    },
+    'ru': {
+        'language_button': 'Язык: RU',
+        'strict_mode': 'Строгий режим',
+        'free_mode': 'Свободный режим',
+        'rule': 'Правила',
+        'game_setting': 'Настройки игры',
+        'first_move': 'Первый ход: {}',
+        'return': 'Назад',
+        'restart': 'Новая Игра',
+        'main_menu': 'Главное Меню',
+        'move': 'Ход',
+        'rules_title': 'Правила',
+        'win_title': 'ПОБЕДА!',
+        'win_msg': 'ПОБЕДИЛ {}!',
+        'draw_title': 'НИЧЬЯ!',
+        'draw_msg': 'НИЧЬЯ!!!!'
+    }
+}
+
 class GameState:
     def __init__(self):
-        self.current_player = "X"
+        self.current_player = FirstMove
         self.buttons = []
 
         self.framesWin = [''] * 9
@@ -29,11 +67,11 @@ class GameState:
         self.turn_label = None
 
     def reset_game(self):
-        self.current_player = "X"
+        self.current_player = FirstMove
         self.framesWin = [''] * 9
         self.framesFUll = [0] * 9
         self.permission = -1
-        self.turn_label.config(text=f"Move: {self.current_player}", fg=WIN_COLOR[self.current_player])
+        self.turn_label.config(text=f"{LANG[current_lang]['move']}: {self.current_player}", fg=WIN_COLOR[self.current_player])
 
         for label in self.winner_labels.values():
             label.destroy()
@@ -119,11 +157,11 @@ class StrictMode:
             self.update_board_colors()
 
             if self.state.check_winner():
-                messagebox.showinfo("WIN!", f"WIN {self.state.current_player}!")  # Window with the winner
+                messagebox.showinfo(LANG[current_lang]['win_title'], LANG[current_lang]['win_msg'].format(self.state.current_player))  # Window with the winner
                 self.state.reset_game()
                 return
             elif self.state.check_draw():
-                messagebox.showinfo("DRAW!", f"DRAW!!!!")  # Window with the draw
+                messagebox.showinfo(LANG[current_lang]['draw_title'], LANG[current_lang]['draw_msg'])  # Window with the draw
                 self.state.reset_game()
                 return
 
@@ -133,7 +171,7 @@ class StrictMode:
             else:
                 self.state.current_player = "X"
 
-            self.state.turn_label.config(text=f"Move: {self.state.current_player}", fg=WIN_COLOR[self.state.current_player])
+            self.state.turn_label.config(text=f"{LANG[current_lang]['move']}: {self.state.current_player}", fg=WIN_COLOR[self.state.current_player])
 
 class FreeMode:
     def __init__(self, state):
@@ -185,12 +223,12 @@ class FreeMode:
                 self.state.framesWin[current_board] = self.state.current_player
 
             if self.state.check_winner():
-                messagebox.showinfo("WIN!", f"WIN {self.state.current_player}!")
+                messagebox.showinfo(LANG[current_lang]['win_title'], LANG[current_lang]['win_msg'].format(self.state.current_player))
                 self.state.reset_game()
                 return
 
             elif self.state.check_draw():
-                messagebox.showinfo("DRAW!", "DRAW!!!!")
+                messagebox.showinfo(LANG[current_lang]['draw_title'], LANG[current_lang]['draw_msg'])
                 self.state.reset_game()
                 return
 
@@ -200,7 +238,7 @@ class FreeMode:
             else:
                 self.state.current_player = "X"
 
-            self.state.turn_label.config(text=f"Move: {self.state.current_player}", fg=WIN_COLOR[self.state.current_player])
+            self.state.turn_label.config(text=f"{LANG[current_lang]['move']}: {self.state.current_player}", fg=WIN_COLOR[self.state.current_player])
 
 MODE = {1: StrictMode, 2: FreeMode}
 
@@ -249,7 +287,7 @@ def game_start(m):
 
     reset_button = tk.Button(
         bottom_frame,
-        text="Restart",
+        text=LANG[current_lang]['restart'],
         font=("Arial", 20, "bold"),
         bg="blue",
         fg="white",
@@ -264,7 +302,7 @@ def game_start(m):
     # Индикатор текущего хода (рядом с кнопкой перезапуска)
     state.turn_label = tk.Label(
         bottom_frame,
-        text=f"Move: {state.current_player}",
+        text=f"{LANG[current_lang]['move']}: {state.current_player}",
         font=("Arial", 14, "bold"),
         bg="black",
         fg=WIN_COLOR[state.current_player],
@@ -278,7 +316,7 @@ def game_start(m):
 
     return_button = tk.Button(
         bottom_frame,
-        text="Main Menu",
+        text=LANG[current_lang]['main_menu'],
         font=("Arial", 20, "bold"),
         bg="green",
         fg="white",
@@ -312,9 +350,9 @@ def create_menu():
 
     strict_button = tk.Button(
         menu_frame,
-        text="Strict Mode",
+        text=LANG[current_lang]['strict_mode'],
         font=("Arial", 16, "bold"),
-        bg="red",
+        bg="blue",
         fg="white",
         activebackground="darkred",
         activeforeground="white",
@@ -326,7 +364,7 @@ def create_menu():
 
     free_button = tk.Button(
         menu_frame,
-        text="Free Mode",
+        text=LANG[current_lang]['free_mode'],
         font=("Arial", 16, "bold"),
         bg="blue",
         fg="white",
@@ -340,7 +378,7 @@ def create_menu():
 
     rule_button = tk.Button(
         menu_frame,
-        text="Rule",
+        text=LANG[current_lang]['rule'],
         font=("Arial", 16, "bold"),
         bg="blue",
         fg="white",
@@ -354,7 +392,7 @@ def create_menu():
 
     gameset_button = tk.Button(
         menu_frame,
-        text="Game Setting",
+        text=LANG[current_lang]['game_setting'],
         font=("Arial", 16, "bold"),
         bg="blue",
         fg="white",
@@ -368,7 +406,7 @@ def create_menu():
 
 def rule():
     rules_window = tk.Toplevel(root)
-    rules_window.title("Rules")
+    rules_window.title(LANG[current_lang]['rules_title'])
     rules_window.geometry("500x500")
 
     text = tk.Text(rules_window, wrap="word")
@@ -383,11 +421,25 @@ def rule():
 
 def settinggame():
     menu_frame.destroy()
+
     setting_frame = tk.Frame(root, bg="black")
     setting_frame.pack(padx=20, pady=20)
+
+    def toggle_language():
+        global current_lang
+        current_lang = 'ru' if current_lang == 'en' else 'en'
+        language_button.config(text=LANG[current_lang]['language_button'])
+        FirstMove_button.config(text=LANG[current_lang]['first_move'].format(FirstMove))
+        return_button.config(text=LANG[current_lang]['return'])
+
+    def toggle_first_move():
+        global FirstMove
+        FirstMove = 'O' if FirstMove == 'X' else 'X'
+        FirstMove_button.config(text=LANG[current_lang]['first_move'].format(FirstMove))
+
     language_button = tk.Button(
         setting_frame,
-        text="Game Setting",
+        text=LANG[current_lang]['language_button'],
         font=("Arial", 16, "bold"),
         bg="blue",
         fg="white",
@@ -395,9 +447,37 @@ def settinggame():
         activeforeground="white",
         width=15,
         height=2,
-        command=rule
+        command=toggle_language
     )
     language_button.pack(pady=20)
+
+    FirstMove_button = tk.Button(
+        setting_frame,
+        text=LANG[current_lang]['first_move'].format(FirstMove),
+        font=("Arial", 16, "bold"),
+        bg="blue",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+        command=toggle_first_move
+    )
+    FirstMove_button.pack(pady=20)
+
+    return_button = tk.Button(
+        setting_frame,
+        text=LANG[current_lang]['return'],
+        font=("Arial", 16, "bold"),
+        bg="blue",
+        fg="white",
+        activebackground="darkred",
+        activeforeground="white",
+        width=15,
+        height=2,
+        command=create_menu
+    )
+    return_button.pack(pady=20)
 
 create_menu()
 # Start the main loop of the program
