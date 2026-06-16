@@ -33,7 +33,36 @@ LANG = {
         'win_title': 'WIN!',
         'win_msg': 'WIN {}!',
         'draw_title': 'DRAW!',
-        'draw_msg': 'DRAW!!!!'
+        'draw_msg': 'DRAW!!!!',
+        'rules_text': """GOAL
+Capture three mini-fields in a row on the big field:
+  - horizontally;
+  - vertically;
+  - diagonally.
+The player who first completes such a line wins.
+
+HOW TO PLAY
+Each mini-field follows standard Tic-Tac-Toe rules.
+Players take turns placing their symbol — X or O.
+If a player gets three of their symbols in a row inside
+a mini-field, they capture that mini-field.
+Once captured, a mini-field belongs to that player.
+
+CHOOSING THE NEXT FIELD
+The mini-field where the opponent must play next is
+determined by the cell chosen in the previous move.
+For example: if a player places their symbol in cell 5
+of any mini-field, the opponent must make their next
+move in mini-field 5 of the big grid.
+
+STRICT MODE
+Players cannot make moves in an already won mini-field.
+If the required mini-field is already won, the player
+may choose any free mini-field.
+
+FREE MODE
+Players continue making moves in a mini-field until it
+is completely filled, even if it has already been won."""
     },
     'ru': {
         'language_button': 'Язык: RU',
@@ -50,7 +79,37 @@ LANG = {
         'win_title': 'ПОБЕДА!',
         'win_msg': 'ПОБЕДИЛ {}!',
         'draw_title': 'НИЧЬЯ!',
-        'draw_msg': 'НИЧЬЯ!!!!'
+        'draw_msg': 'НИЧЬЯ!!!!',
+        'rules_text': """ЦЕЛЬ ИГРЫ
+Захватить три мини-поля подряд на большом поле:
+  - по горизонтали;
+  - по вертикали;
+  - по диагонали.
+Игрок, первым собравший любую такую линию, побеждает.
+
+ПРАВИЛА ИГРЫ
+В каждом мини-поле действуют обычные правила
+крестиков-ноликов. Игроки по очереди ставят X или O.
+Если игрок собирает линию из трёх одинаковых символов,
+он выигрывает это мини-поле.
+Выигранное мини-поле считается захваченным.
+
+ВЫБОР СЛЕДУЮЩЕГО ПОЛЯ
+Мини-поле, в котором должен ходить соперник,
+определяется клеткой предыдущего хода.
+Например: если игрок поставил символ в клетку 5
+любого мини-поля, то его соперник обязан сделать следующий
+ход в 5-м мини-поле большого поля.
+
+СТРОГИЙ РЕЖИМ
+Игроки не могут ходить в уже выигранном мини-поле.
+Если нужное мини-поле уже выиграно, игрок может
+выбрать любое свободное мини-поле.
+
+СВОБОДНЫЙ РЕЖИМ
+Игроки должны ходить в мини-поле до тех пор,
+пока оно не заполнится полностью, даже если оно
+уже выиграно."""
     }
 }
 
@@ -407,15 +466,23 @@ def create_menu():
 def rule():
     rules_window = tk.Toplevel(root)
     rules_window.title(LANG[current_lang]['rules_title'])
-    rules_window.geometry("500x500")
+    rules_window.geometry("520x480")
+    rules_window.configure(bg="black")
 
-    text = tk.Text(rules_window, wrap="word")
-    text.pack(expand=True, fill="both")
+    text = tk.Text(
+        rules_window,
+        wrap="word",
+        font=("Arial", 11),
+        bg="#1a1a1a",
+        fg="white",
+        padx=15,
+        pady=15,
+        relief="flat",
+        bd=0
+    )
+    text.pack(expand=True, fill="both", padx=10, pady=10)
 
-    text.insert("1.0", """
-    
-    """)
-
+    text.insert("1.0", LANG[current_lang]['rules_text'])
     text.config(state="disabled")
     return
 
