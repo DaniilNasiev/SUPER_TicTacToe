@@ -1,13 +1,13 @@
 # SUPER_TicTacToe
 Super Tic Tac Toe game in Python Tkinter
 
-The main game engine and core logic are contained within the `SUPER_TicTacToe` file, which includes the complete game implementation.
+The main game engine and core logic are contained within the **`SUPER_TicTacToe.py`** file, which includes the complete game implementation.
 
 This repository features different game variations:
-* **`Free Mode`**
-* **`Strict Mode`**
+* **`Free Mode.py`**
+* **`Strict Mode.py`**
   
-GAME RULE
+**GAME RULES**
 * GOAL:
 Capture three mini-fields in a row on the big field:
   - horizontally;
