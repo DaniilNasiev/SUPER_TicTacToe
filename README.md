@@ -4,8 +4,8 @@ Super Tic Tac Toe game in Python Tkinter
 The main game engine and core logic are contained within the `SUPER_TicTacToe` file, which includes the complete game implementation.
 
 This repository features different game variations:
-* **Free Mode:**
-* **Strict Mode:**
+* **`Free Mode`**
+* **`Strict Mode`**
   
 GAME RULE
 * GOAL:
