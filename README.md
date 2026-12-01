@@ -1,39 +1,26 @@
 # SUPER_TicTacToe
-Super Tic Tac Toe game in Python Tkinter
 
-The main game engine and core logic are contained within the **`SUPER_TicTacToe.py`** file, which includes the complete game implementation.
+**English** | [Русский](README.ru.md)
 
-This repository features different game variations:
-* **`Free Mode.py`**
-* **`Strict Mode.py`**
-  
-**GAME RULES**
-* GOAL:
-Capture three mini-fields in a row on the big field:
-  - horizontally;
-  - vertically;
-  - diagonally.
-The player who first completes such a line wins.
+Super Tic Tac Toe is a two-player game built with Python and Tkinter. Nine small tic-tac-toe boards form one large 3×3 board. Each move determines where your opponent plays next.
 
-* HOW TO PLAY:
-Each mini-field follows standard Tic-Tac-Toe rules.
-Players take turns placing their symbol — X or O.
-If a player gets three of their symbols in a row inside
-a mini-field, they capture that mini-field.
-Once captured, a mini-field belongs to that player.
+## Run the game
 
-* CHOOSING THE NEXT FIELD:
-The mini-field where the opponent must play next is
-determined by the cell chosen in the previous move.
-For example: if a player places their symbol in cell 5
-of any mini-field, the opponent must make their next
-move in mini-field 5 of the big grid.
+With Python 3 and Tkinter installed, run this command from the project folder:
 
-* STRICT MODE:
-Players cannot make moves in an already won mini-field.
-If the required mini-field is already won, the player
-may choose any free mini-field.
+```sh
+python SUPER_TicTacToe.py
+```
 
-* FREE MODE:
-Players continue making moves in a mini-field until it
-is completely filled, even if it has already been won.
+Choose **Strict Mode** or **Free Mode** in the main menu. [SUPER_TicTacToe.py](SUPER_TicTacToe.py) contains the complete game. Each mode also has a standalone version: [Free Mode.py](Free%20Mode.py) and [Strict Mode.py](Strict%20Mode.py).
+
+## Game rules
+
+1. X and O take turns marking empty cells. Get three marks in a row horizontally, vertically, or diagonally on a small board to claim it.
+2. The position of your move determines your opponent’s next board. For example, marking the center cell sends your opponent to the center board.
+3. Claim three small boards in a horizontal, vertical, or diagonal line on the large board to win.
+
+| Mode | What happens after a small board is claimed? |
+| --- | --- |
+| Strict | The board closes. If your opponent is sent there, they may choose any available board. |
+| Free | The board keeps its owner, and players may use its empty cells until it is full. |

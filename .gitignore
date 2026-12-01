@@ -1,0 +1,8 @@
+# Keep local files, including executables and builds, out of Git by default.
+*
+!/.gitignore
+!/Free Mode.py
+!/Strict Mode.py
+!/SUPER_TicTacToe.py
+!/README.md
+!/README.ru.md
