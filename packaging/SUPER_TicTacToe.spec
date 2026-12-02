@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['SUPER_TicTacToe.py'],
+    ['../SUPER_TicTacToe.py'],
     pathex=[],
     binaries=[],
-    datas=[('SUPER_TicTacToe-transparent.ico', '.')],
+    datas=[('SUPER_TicTacToe-transparent.ico', 'packaging')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

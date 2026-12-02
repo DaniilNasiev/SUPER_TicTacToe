@@ -5,7 +5,7 @@ from tkinter import messagebox
 # Window setup
 root = tk.Tk()
 root.title("SUPER TicTacToe")
-icon_path = Path(__file__).with_name("SUPER_TicTacToe-transparent.ico")
+icon_path = Path(__file__).parent / "packaging" / "SUPER_TicTacToe-transparent.ico"
 if root.tk.call("tk", "windowingsystem") == "win32" and icon_path.is_file():
     root.iconbitmap(default=str(icon_path))
 
