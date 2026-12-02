@@ -6,7 +6,9 @@ Super Tic Tac Toe is a two-player game. Nine small tic-tac-toe boards form one l
 
 ![Empty game board](screenshots/empty-board.png)
 
-GOAL: Capture three mini-fields in a row on the big field:
+**GOAL GAME**
+
+Capture three mini-fields in a row on the big field:
   - horizontally;
   - vertically;
   - diagonally. The player who first completes such a line wins.
