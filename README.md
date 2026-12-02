@@ -13,16 +13,6 @@ GOAL: Capture three mini-fields in a row on the big field:
 
 ![X wins across the middle row](screenshots/winning-row.png)
 
-## Run the game
-
-With Python 3 and Tkinter installed, run this command from the project folder:
-
-```sh
-python SUPER_TicTacToe.py
-```
-
-Choose **Strict Mode** or **Free Mode** in the main menu. [SUPER_TicTacToe.py](SUPER_TicTacToe.py) contains the complete game. Each mode also has a standalone version: [Free Mode.py](Free%20Mode.py) and [Strict Mode.py](Strict%20Mode.py).
-
 **GAME RULES**
 
 - HOW TO PLAY: Each mini-field follows standard Tic-Tac-Toe rules. Players take turns placing their symbol — X or O. If a player gets three of their symbols in a row inside a mini-field, they capture that mini-field. Once captured, a mini-field belongs to that player.
@@ -34,3 +24,14 @@ Choose **Strict Mode** or **Free Mode** in the main menu. [SUPER_TicTacToe.py](S
 - FREE MODE: Players continue making moves in a mini-field until it is completely filled, even if it has already been won.
 
 ![Main menu with Strict Mode and Free Mode](screenshots/main-menu.png)
+
+## Run the game
+
+With Python 3 and Tkinter installed, run this command from the project folder:
+
+```sh
+python SUPER_TicTacToe.py
+```
+
+Choose **Strict Mode** or **Free Mode** in the main menu. [SUPER_TicTacToe.py](SUPER_TicTacToe.py) contains the complete game. Each mode also has a standalone version: [Free Mode.py](Free%20Mode.py) and [Strict Mode.py](Strict%20Mode.py).
+
