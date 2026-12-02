@@ -1,9 +1,13 @@
 import tkinter as tk
+from pathlib import Path
 from tkinter import messagebox
 
 # Window setup
 root = tk.Tk()
 root.title("SUPER TicTacToe")
+icon_path = Path(__file__).with_name("SUPER_TicTacToe-transparent.ico")
+if root.tk.call("tk", "windowingsystem") == "win32" and icon_path.is_file():
+    root.iconbitmap(default=str(icon_path))
 
 root.configure(bg="black")
 ACTIVE_COLOR = "red"
