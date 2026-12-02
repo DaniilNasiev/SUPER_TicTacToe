@@ -1,5 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks.tcl_tk import tcltk_info
 
+if not tcltk_info.available:
+    raise SystemExit("Install Python with Tcl/Tk support before building the game.")
 
 a = Analysis(
     ['../SUPER_TicTacToe.py'],
