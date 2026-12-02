@@ -13,6 +13,8 @@ Capture three mini-fields in a row on the big field:
   - vertically;
   - diagonally. The player who first completes such a line wins.
 
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/DaniilNasiev/SUPER_TicTacToe/releases/latest/download/SUPER_TicTacToe.exe)
+
 ![X wins across the middle row](screenshots/winning-row.png)
 
 **GAME RULES**
