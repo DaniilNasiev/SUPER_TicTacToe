@@ -4,6 +4,8 @@
 
 Super Tic Tac Toe is a two-player game. Nine small tic-tac-toe boards form one large 3×3 board. Each move determines where your opponent plays next.
 
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/DaniilNasiev/SUPER_TicTacToe/releases/latest/download/SUPER_TicTacToe.exe)
+
 ![Empty game board](screenshots/empty-board.png)
 
 **GOAL GAME**
@@ -13,7 +15,6 @@ Capture three mini-fields in a row on the big field:
   - vertically;
   - diagonally. The player who first completes such a line wins.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/DaniilNasiev/SUPER_TicTacToe/releases/latest/download/SUPER_TicTacToe.exe)
 
 ![X wins across the middle row](screenshots/winning-row.png)
 
