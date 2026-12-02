@@ -4,8 +4,6 @@
 
 «Супер-крестики-нолики» — игра для двух игроков. Игра состоит из девяти полей 3×3. Каждый ход определяет, на каком поле будет играть соперник.
 
-[![Скачать для Windows](https://img.shields.io/badge/Скачать-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/DaniilNasiev/SUPER_TicTacToe/releases/latest/download/SUPER_TicTacToe.exe)
-
 ![Пустое игровое поле](screenshots/empty-board.png)
 
 **ЦЕЛЬ ИГРЫ**
